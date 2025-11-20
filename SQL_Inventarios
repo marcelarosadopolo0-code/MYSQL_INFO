@@ -5,7 +5,7 @@ create table empleado (
     nombre varchar(100) not null,
     rol varchar(50) not null,
     usuario varchar(50) not null unique,
-    contraseña_hash varchar(255) not null
+    contrasena_hash varchar(255) not null
 );
  
 create table cliente (
@@ -99,3 +99,48 @@ alter table producto
 add constraint fk_producto_proveedor
 foreign key (id_proveedor)
 references proveedor(id_proveedor);
+
+describe empleado;
+
+insert into empleado(nombre,rol,usuario,contrasena_hash)
+values ("Jorge","teacher","jorge",md5(654321)),
+("Luisa","secretary","luisa",md5(987654)),
+("Pedro","customer_service","pedro",md5(112233)),
+("Sofia","teacher","sofia",md5(445566));
+ 
+select * from empleado;
+ 
+describe cliente;
+
+insert into cliente(nombre,direccion,telefono,email)
+values ("María Torres", "Pasaje Sol 12", 3121234567, "maria.torres@mail.com"),
+("Luis Gómez", "Jr. Libertad 678", 3105567890, "luis.gomez@mail.com"),
+("Ana Martínez", "Calle Los Olivos 45",  3012234478, "ana.martinez@mail.com"),
+("Carlos Herrera", "Av. Central 123", 3159988776, "carlos.herrera@mail.com"),
+("Javier Ríos", "Calle Primavera 89", 3021145899, "javier.rios@mail.com");
+ 
+select * from cliente;
+ 
+describe producto;
+
+insert into producto(nombre,descripcion,precio_compra,precio_venta,stock)
+values ("Mouse Inalámbrico", "Mouse óptico inalámbrico 2.4GHz",50000,70000,20),
+("Teclado Mecánico", "Teclado mecánico con luces RGB",60000,80000,30),
+("Auriculares Bluetooth", "Auriculares inalámbricos con micrófono", 120000,150000,50),
+("Monitor 24 pulgadas", "Monitor LED Full HD de 24''",200000,250000,80),
+("Disco SSD 512GB", "Unidad de estado sólido SATA de 512GB", 350000,400000,70);
+
+select * from producto;
+ 
+describe factura;
+
+insert into factura(fecha,total,id_cliente,id_empleado)
+values 
+("2025-11-15",800000,1,3),
+("2025-11-16",500000,2,6),
+("2025-11-17", 650000, 3, 3),
+("2025-11-18", 720000, 4, 6),
+("2025-11-19", 480000, 5, 3);
+
+select * from factura;
+
