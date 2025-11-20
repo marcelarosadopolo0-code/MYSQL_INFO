@@ -1,4 +1,5 @@
 create database inventarios;
+
 create table empleado (
 	id_empleado int primary key auto_increment,
     nombre varchar(100) not null,
@@ -33,3 +34,68 @@ add constraint fk_facturas_empleado
 foreign key (id_empleado) 
 references empleado(id_empleado);
 
+create table detalle_factura(
+	id_detalle int primary key auto_increment,
+    cantidad int not null,
+    precio_unitario decimal(10,2) not null,
+    subtotal decimal(10,2) not null,
+    id_factura int,
+    id_producto int
+);
+
+alter table detalle_factura
+add constraint fk_detalle_factura
+foreign key (id_factura)
+references factura(id_factura); 
+
+create table producto(
+	id_producto int primary key auto_increment,
+    nombre varchar(100) not null, 
+    descripcion text not null,
+    precio_compra decimal(10,2) not null,
+    precio_venta decimal(10,2) not null,
+    stock int not null,
+    id_categoria int,
+    id_proveedor int
+);
+
+alter table detalle_factura
+add constraint fk_detalle_producto
+foreign key (id_producto)
+references producto(id_producto);
+
+create table categoria(
+	id_categoria int primary key auto_increment,
+    nombre varchar(100) not null
+);
+
+create table proveedor (
+	id_proveedor int primary key auto_increment,
+    nombre varchar(100) not null,
+    direccion varchar(200) not null,
+    telefono bigint not null,
+    email varchar(100) not null unique
+);
+
+create table inventario ( 
+	id_inv int primary key auto_increment,
+    id_producto int,
+    stock_actual int not null, 
+    stock_minimo int not null, 
+    stock_maximo int not null
+);
+
+alter table producto
+add constraint fk_producto_categoria
+foreign key (id_categoria)
+references categoria(id_categoria);
+
+alter table inventario
+add constraint fk_inventario_producto
+foreign key (id_producto)
+references producto(id_producto);
+
+alter table producto
+add constraint fk_producto_proveedor
+foreign key (id_proveedor)
+references proveedor(id_proveedor);
